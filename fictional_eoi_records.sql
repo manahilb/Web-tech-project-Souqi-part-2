@@ -7,6 +7,11 @@ DELETE FROM eoi WHERE email IN (
   'yusuf.ali@example.com', 'aisha.ahmed@example.com'
 );
 
+-- Remove this file's own records first (they all use @demo.example emails),
+-- so running the file again replaces them instead of adding duplicates.
+-- Real applications, like the one submitted through apply.php, are not touched.
+DELETE FROM eoi WHERE email LIKE '%@demo.example';
+
 -- Fictional records for filtering and sorting (two jobs, all three statuses).
 INSERT INTO eoi (ref, firstname, lastname, dob, gender, street, suburb, state, postcode, email, phone, skills, otherskills, status) VALUES
 ('SQU02', 'Layla',  'Hassan',  '1999-01-25', 'female', '8 Collins St',    'Melbourne',  'VIC', '3000', 'layla.hassan@demo.example',  '0412345601', 'figma,accessibility', 'User research', 'New'),
@@ -24,3 +29,9 @@ INSERT INTO eoi (ref, firstname, lastname, dob, gender, street, suburb, state, p
 INSERT INTO eoi (ref, firstname, lastname, dob, gender, street, suburb, state, postcode, email, phone, skills, otherskills, status) VALUES
 ('TST99', 'Test', 'Disposable', '2000-01-01', 'other', '1 Test St', 'Melbourne', 'VIC', '3000', 'test.one@demo.example', '0400000001', 'html', 'Delete me in the demo', 'New'),
 ('TST99', 'Test', 'Temporary',  '2000-01-02', 'other', '2 Test St', 'Melbourne', 'VIC', '3000', 'test.two@demo.example', '0400000002', 'css',  'Delete me in the demo', 'New');
+
+-- Acknowledgement
+-- I used Claude (Anthropic) as a tool to help me prepare these fictional records
+-- in the same format as Mubashir's process_eoi.php. I checked and tested them
+-- before using them.
+-- Anthropic. (2026). Claude [Large language model]. https://claude.ai
