@@ -43,15 +43,16 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     }
 }
 
-// used by header.inc for the page title
+// used by header.inc for the page title and the page stylesheet
 $page_title = "Manager Login | Souqi";
+$page_css = "manage.css";
 include 'header.inc';
 ?>
-<main id="main" class="wrap">
+<main id="main" class="wrap manager-page login-page">
   <h1>Manager login</h1>
   <?php
   if ($error != "") {
-      echo "<p>" . htmlspecialchars($error) . "</p>";
+      echo "<p class=\"form-error\">" . htmlspecialchars($error) . "</p>";
   }
   ?>
   <form method="post" action="login.php">
@@ -66,11 +67,15 @@ include 'header.inc';
     <p><input type="submit" value="Log in"></p>
   </form>
 </main>
+<?php include 'footer.inc'; ?>
+<?php
 /*
 Acknowledgement
 I used Claude (Anthropic) as a tool to help me with the parts of this file
-I found hard to do or understand. It suggested code and explained how it works. 
-I reviewed and tested every part and can explain what each line does.
+I found hard to do or understand. It suggested code and explained how it works,
+and the code was adapted to match what we were taught in lectures (mysqli prepared
+statements, password_verify, PHP sessions). I reviewed and tested every part
+and can explain what each line does.
 Anthropic. (2026). Claude [Large language model]. https://claude.ai
-*/ 
-<?php include 'footer.inc'; ?>
+*/
+?>
