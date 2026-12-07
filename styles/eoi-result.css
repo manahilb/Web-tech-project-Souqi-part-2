@@ -1,0 +1,72 @@
+/* SOUQI - eoi-result.css
+   Small extra styles for the result page of process_eoi.php.
+   Uses the same colours and fonts as styles.css and apply.css. */
+
+.result-card {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.result-lead {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.result-note {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+.eoi-label {
+  margin: 1.25rem 0 0;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eoi-number {
+  margin: 0 0 .5rem;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--navy);
+}
+.result-summary {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.result-summary div {
+  display: flex;
+  gap: 1rem;
+  padding: .35rem 0;
+}
+.result-summary dt {
+  min-width: 8rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.result-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.error-list {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem 1rem 2.25rem;
+  list-style: disc;
+  background: #fbf1f0;
+  border: 1px solid var(--maroon);
+  border-left-width: 5px;
+  border-radius: var(--radius);
+  color: var(--maroon);
+}
+.error-list li {
+  margin: .25rem 0;
+}
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 0;
+}
