@@ -1,0 +1,185 @@
+/*
+filename: manage.css
+author: Minna Albadri
+created: 07/12/2026
+last modified: 07/12/2026
+description: styles for login.php and manage.php only (manager login form,
+             manager forms and the results table). Shared styles are in styles.css.
+*/
+
+/* Page area for both manager pages */
+.manager-page {
+  padding: 2.5rem 0 3.5rem;
+}
+
+.manager-page h1 {
+  margin-bottom: .5rem;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+}
+
+.manager-page h2 {
+  margin-bottom: .75rem;
+  font-size: 1.6rem;
+}
+
+/* "Logged in as ... Log out" line under the heading */
+.manager-page > p {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.manager-page > p a {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+/* Each task (list, search, change status, delete) sits in its own card */
+.manager-page section {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--navy);
+  border-radius: var(--radius);
+}
+
+/* Delete card has a maroon edge to warn that it removes records */
+.manager-page section:nth-of-type(5) {
+  border-left-color: var(--maroon);
+}
+
+/* Form rows: labels, boxes and buttons line up and wrap on small screens */
+.manager-page form p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin-bottom: .75rem;
+}
+
+.manager-page form p:last-child {
+  margin-bottom: 0;
+}
+
+.manager-page label {
+  font-weight: 500;
+}
+
+.manager-page input[type="text"],
+.manager-page input[type="password"],
+.manager-page select {
+  padding: .45rem .7rem;
+  font: inherit;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.manager-page input[type="text"]:focus,
+.manager-page input[type="password"]:focus,
+.manager-page select:focus {
+  border-color: var(--gold);
+  outline: 2px solid var(--gold-soft);
+}
+
+/* Buttons match the navy buttons used on the rest of the site */
+.manager-page input[type="submit"] {
+  padding: .5rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ivory);
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.manager-page input[type="submit"]:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+}
+
+/* Messages from the server (errors and confirmations) */
+.manager-page .form-message,
+.manager-page .form-error {
+  margin-bottom: 1rem;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+}
+
+.manager-page .form-message {
+  background: var(--ivory);
+  border-left: 4px solid var(--gold);
+}
+
+.manager-page .form-error {
+  color: var(--maroon);
+  background: #F6E9E7;
+  border-left: 4px solid var(--maroon);
+}
+
+/* Results table: navy header row, striped rows, highlight on hover */
+.manager-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+.manager-page th,
+.manager-page td {
+  padding: .6rem .8rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.manager-page th {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.manager-page tr:nth-child(even) td {
+  background: var(--ivory);
+}
+
+.manager-page tr:hover td {
+  background: var(--sand);
+}
+
+/* Login page: one narrow card in the middle, labels above the boxes */
+.login-page {
+  max-width: 28rem;
+}
+
+.login-page form {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: var(--radius);
+}
+
+.login-page form p {
+  flex-direction: column;
+  align-items: stretch;
+  gap: .3rem;
+}
+
+/* Phones: the table scrolls sideways instead of squashing the columns */
+@media only screen and (max-width: 768px) {
+  .manager-page table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .manager-page section {
+    padding: 1rem;
+  }
+}
+
+/*
+Acknowledgement
+I used Claude (Anthropic) as a tool to help me write this stylesheet and to
+explain the parts I found hard to understand. I reviewed and tested it on the
+login and manage pages and can explain what each rule does.
+Anthropic. (2026). Claude [Large language model]. https://claude.ai
+*/
