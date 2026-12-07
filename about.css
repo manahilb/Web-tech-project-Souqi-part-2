@@ -1,0 +1,283 @@
+/*
+filename: about.css
+author: Manahil Baig (Part 1), Minna Albadri (Part 2 layout and styling)
+created: 21/10/2026
+last modified: 07/12/2026
+description: styles for about.php only (group details, team member cards,
+             group photo and fun facts table). Shared styles are in styles.css.
+*/
+
+/* Page body and the white space between sections */
+.about-body {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  background: var(--paper);
+}
+
+.about-sec {
+  position: relative;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.about-sec h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  letter-spacing: -.035em;
+}
+
+.about-sec ul {
+  padding-left: 1.2rem;
+}
+
+/* Hero: text on the left, souq photo on the right */
+.page-hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.page-hero__split .photo-slot {
+  margin-right: 14px;
+}
+
+/* Group details box: heading across the top, list and photo side by side */
+.group-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding: 1.75rem 2rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--plum);
+  border-radius: var(--radius-lg);
+}
+
+.group-details h2 {
+  grid-column: 1 / -1;
+}
+
+.group-details .photo-slot {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  margin-right: 14px;
+}
+
+/* Meet the team: intro line and a two-column grid of member cards */
+.team-section > p {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  counter-reset: member;
+}
+
+/* Each member card. --member-accent sets one colour for the border,
+   the "TEAM / SOUQI" label and nothing else, so each card has one colour */
+.member {
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem 1.9rem;
+  background: #fff;
+  border: 2px solid var(--member-accent, var(--navy));
+  border-radius: var(--radius-lg);
+  counter-increment: member;
+}
+
+.member:nth-child(1) {
+  --member-accent: var(--navy);
+}
+
+.member:nth-child(2) {
+  --member-accent: var(--plum);
+}
+
+.member:nth-child(3) {
+  --member-accent: var(--maroon);
+}
+
+.member:nth-child(4) {
+  --member-accent: var(--gold);
+}
+
+/* With an odd number of members, the last card sits in the middle
+   of its row instead of leaving an empty space next to it */
+.member:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - .4rem);
+}
+
+.member:hover {
+  translate: 0 -10px;
+}
+
+/* Small label above each name */
+.member::before {
+  content: "TEAM / SOUQI";
+  display: block;
+  margin-bottom: .8rem;
+  color: var(--member-accent);
+  font-size: .63rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+/* Big faded number (01, 02 ...) in the top right corner of each card */
+.member::after {
+  content: "0" counter(member);
+  position: absolute;
+  top: .9rem;
+  right: 1.25rem;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: rgba(176, 138, 60, .35);
+}
+
+.member:hover::after {
+  color: var(--gold);
+  translate: 0 -3px;
+}
+
+/* Member name, and the Part 1 and Part 2 contribution lines */
+.member dt {
+  margin-bottom: .6rem;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.member dd {
+  margin: 0 0 .5rem;
+  overflow-wrap: anywhere;
+}
+
+.member dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Student ID badge next to each name */
+.student-id {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .1rem .55rem;
+  font-family: "Courier New", monospace;
+  font-size: .8rem;
+  vertical-align: middle;
+  background: #1F3A5F;
+  color: #E9D9B8;
+  border-radius: 8px;
+}
+
+/* Group photo in a navy frame; the photo zooms in slightly on hover */
+.photo-section figure {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  padding: .6rem;
+  overflow: hidden;
+  background: var(--ivory);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-lg);
+}
+
+.photo-section img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.photo-section figure:hover img {
+  transform: scale(1.04);
+}
+
+.photo-section figcaption {
+  margin-top: .6rem;
+  font-style: italic;
+  color: var(--maroon);
+}
+
+/* Fun facts table: navy header row, striped rows, highlight on hover */
+.facts-section table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+}
+
+.facts-section caption {
+  padding: .75rem 0;
+  font-weight: 700;
+  text-align: left;
+  color: #6B4C7A;
+}
+
+.facts-section th,
+.facts-section td {
+  padding: .85rem 1rem;
+  border: 1px solid #DDD4C7;
+  text-align: left;
+}
+
+.facts-section thead th {
+  background: #1F3A5F;
+  color: #FFFFFF;
+}
+
+.facts-section th[scope="row"] {
+  color: var(--navy);
+}
+
+.facts-section tbody tr:nth-child(even) {
+  background: #F7F3EC;
+}
+
+.facts-section tbody tr:hover {
+  background: #F1E4D7;
+}
+
+/* Tablets and phones: hero and group details stack in one column */
+@media (max-width: 900px) {
+  .team-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* one column, so the last card goes back to full width */
+  .member:last-child:nth-child(odd) {
+    width: auto;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 860px) {
+  .page-hero__split,
+  .group-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group-details h2 {
+    grid-column: auto;
+  }
+
+  .page-hero__split .photo-slot,
+  .group-details .photo-slot {
+    margin-right: 0;
+  }
+}
+
+/*
+Acknowledgement
+I used Claude (Anthropic) as a tool to help me with the parts of this file
+I found hard to do or understand: cleaning up the repeated rules and the group photo frame.
+I reviewed every change, tested the page on laptop and phone sizes, and can
+explain what each rule does.
+Anthropic. (2026). Claude [Large language model]. https://claude.ai
+*/
