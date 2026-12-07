@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14" viewBox="0 0 28 14">
+  <!-- gold band with a chain of small diamonds -->
+  <rect width="28" height="14" fill="#A9823E"/>
+  <path d="M14 2 L19 7 L14 12 L9 7 Z" fill="#E2D0AD" fill-opacity="0.55"/>
+  <path d="M0 2 L5 7 L0 12 M28 2 L23 7 L28 12" fill="none" stroke="#E2D0AD" stroke-opacity="0.55" stroke-width="1.2"/>
+</svg>

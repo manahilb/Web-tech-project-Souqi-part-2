@@ -1,0 +1,455 @@
+/* SOUQI - Shared website styles */
+/* Colours and fonts */
+:root {
+  --navy: #1F3A5F;
+  --navy-deep: #14283F;
+  --gold: #A9823E;
+  --gold-soft: #E2D0AD;
+  --plum: #6B4C7A;
+  --maroon: #7A3E3A;
+  --ivory: #F7F3EC;
+  --ivory-deep: #EBDFCB;
+  --sand: #EFE3CD;
+  --paper: #F8F4EC;
+  --text: #2D2A26;
+  --muted: #746E68;
+  --border: #DDD4C7;
+  --white: #FFFFFF;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --brand: "Marcellus", Georgia, serif;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --wrap: 1320px;
+}
+
+/* Basic page settings */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 130px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: 94%;
+  max-width: var(--wrap);
+  margin: auto;
+}
+
+main {
+  overflow-x: hidden;
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 15px;
+  padding: 10px;
+  background: var(--navy);
+  color: var(--white);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Fonts and headings */
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+h1 em, h2 em {
+  color: var(--plum);
+}
+
+.kicker {
+  color: var(--maroon);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--navy);
+  color: var(--ivory);
+  border: 1px solid var(--navy);
+  border-radius: 30px;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+}
+
+.btn--gold {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+  color: var(--navy-deep);
+  font-weight: bold;
+}
+
+.btn--gold:hover {
+  background: #D4BD91;
+  border-color: #D4BD91;
+  color: var(--navy-deep);
+}
+
+/* Header and navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #14283FF5;
+  border-bottom: 1px solid var(--gold);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: var(--brand);
+  font-size: 1.7rem;
+  letter-spacing: 0.1em;
+}
+
+.brand--light {
+  color: var(--gold);
+}
+
+.brand-mark {
+  width: auto;
+  height: 38px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+
+.site-nav a {
+  padding: 7px 0;
+  color: var(--ivory);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--gold-soft);
+  border-bottom-color: var(--gold);
+}
+
+.site-nav .nav-cta {
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  color: var(--gold-soft);
+}
+
+.site-nav .nav-cta:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--gold-soft);
+}
+
+/* Decorative gold band */
+/* background graphics are in styles/images */
+.pattern-band {
+  height: 14px;
+  background: var(--gold) url("images/souq-band.svg") repeat-x;
+  background-size: 28px 14px;
+}
+
+/* Shared page headings */
+.page-hero {
+  position: relative;
+  padding: 65px 0;
+  margin: 12px;
+  background: #172B41 url("images/souq-lattice.svg") repeat;
+  background-size: 60px 60px;
+  color: var(--ivory);
+  border-radius: var(--radius-xl);
+}
+
+.page-hero h1 {
+  max-width: 850px;
+  margin-bottom: 18px;
+  color: var(--ivory);
+  font-size: 4rem;
+}
+
+.page-hero h1 em {
+  color: var(--gold-soft);
+}
+
+.page-hero .kicker {
+  margin-bottom: 20px;
+  color: var(--gold-soft);
+}
+
+.page-hero p,
+.jobs-intro {
+  max-width: 600px;
+  color: var(--ivory);
+  font-size: 1.1rem;
+}
+
+.page-hero p a {
+  color: var(--gold-soft);
+}
+
+/* Shared photos and captions */
+.photo-slot {
+  position: relative;
+  margin: 0;
+}
+
+.photo-slot__media {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.photo-slot__media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.photo-slot figcaption,
+figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.photo-slot--framed {
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+}
+
+/* Reusable tables and form elements */
+.table-wrap,
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+}
+
+.table-wrap table,
+.table-scroll table {
+  width: 100%;
+  margin: 0;
+}
+
+.application input[type="text"],
+.application input[type="email"],
+.application input[type="tel"],
+.application select,
+.application textarea,
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.application fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+q[dir="rtl"] {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Footer */
+.site-footer {
+  margin: 12px;
+  overflow: hidden;
+  background: #101F31 url("images/souq-lattice.svg") repeat;
+  background-size: 60px 60px;
+  color: var(--ivory);
+  border-radius: var(--radius-xl);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr;
+  gap: 3rem;
+  padding: 4rem 0 3rem;
+}
+
+.footer-brand .brand-name {
+  font-size: 2.1rem;
+}
+
+.footer-brand p {
+  margin-top: 20px;
+  max-width: 300px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--gold-soft);
+}
+
+.footer-logo {
+  width: 170px;
+  height: auto;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.footer-col h2 {
+  margin-bottom: 10px;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+}
+
+.footer-col a {
+  color: var(--ivory);
+  text-decoration: none;
+}
+
+.footer-col a:hover,
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.footer-bottom a {
+  text-decoration: none;
+}
+
+/* Tablet and mobile */
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .site-nav {
+    gap: 16px;
+    font-size: 0.9rem;
+  }
+
+  .page-hero {
+    padding: 40px 0;
+  }
+
+  .page-hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
