@@ -66,4 +66,11 @@ include 'header.inc';
     <p><input type="submit" value="Log in"></p>
   </form>
 </main>
+/*
+Acknowledgement
+I used Claude (Anthropic) as a tool to help me with the parts of this file
+I found hard to do or understand. It suggested code and explained how it works. 
+I reviewed and tested every part and can explain what each line does.
+Anthropic. (2026). Claude [Large language model]. https://claude.ai
+*/ 
 <?php include 'footer.inc'; ?>
