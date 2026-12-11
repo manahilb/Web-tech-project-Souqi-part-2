@@ -9,8 +9,31 @@ if (isset($_SESSION['username'])) {
 
 $error = "";
 
+// after 3 wrong attempts, login is locked for 5 minutes.
+// the count and the lock time are kept in the session
+$max_attempts = 3;
+$lock_seconds = 300;
+$locked = false;
+
+if (!isset($_SESSION['login_attempts'])) {
+    $_SESSION['login_attempts'] = 0;
+}
+
+if (isset($_SESSION['lock_until'])) {
+    if (time() < $_SESSION['lock_until']) {
+        $locked = true;
+        $minutes_left = ceil(($_SESSION['lock_until'] - time()) / 60);
+        $error = "Too many failed attempts. Please try again in " . $minutes_left . " minute(s).";
+    } else {
+        // the 5 minutes are over, so start counting again
+        unset($_SESSION['lock_until']);
+        $_SESSION['login_attempts'] = 0;
+    }
+}
+
 // only check the details once the form has been submitted
-if (isset($_POST['username']) && isset($_POST['password'])) {
+// (skipped while the login is locked)
+if (!$locked && isset($_POST['username']) && isset($_POST['password']) && is_string($_POST['username']) && is_string($_POST['password'])) {
     // settings.php connects to the database and gives us $conn
     require_once("settings.php");
 
@@ -34,11 +57,22 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
             // new session ID after logging in, to stop session fixation
             session_regenerate_id(true);
             $_SESSION['username'] = $manager['username'];
+            // correct login, so clear the failed attempts
+            unset($_SESSION['login_attempts']);
+            unset($_SESSION['lock_until']);
             header("Location: manage.php");
             exit();
         } else {
             // same message for a wrong username or password, so it doesn't give hints
-            $error = "Incorrect username or password.";
+            $_SESSION['login_attempts']++;
+
+            if ($_SESSION['login_attempts'] >= $max_attempts) {
+                $_SESSION['lock_until'] = time() + $lock_seconds;
+                $error = "Too many failed attempts. Please try again in 5 minutes.";
+            } else {
+                $attempts_left = $max_attempts - $_SESSION['login_attempts'];
+                $error = "Incorrect username or password. " . $attempts_left . " attempt(s) left.";
+            }
         }
     }
 }
@@ -71,11 +105,7 @@ include 'header.inc';
 <?php
 /*
 Acknowledgement
-I used Claude (Anthropic) as a tool to help me with the parts of this file
-I found hard to do or understand. It suggested code and explained how it works,
-and the code was adapted to match what we were taught in lectures (mysqli prepared
-statements, password_verify, PHP sessions). I reviewed and tested every part
-and can explain what each line does.
-Anthropic. (2026). Claude [Large language model]. https://claude.ai
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Minna.
 */
 ?>
