@@ -1,4 +1,15 @@
-/* SOUQI - apply.css */
+/*
+filename: apply.css
+authors: Hussien Nafee (Part 1 apply page styles)
+         Mubashir Khan (Part 2 updates)
+created: 21/10/2026
+last modified: 11/12/2026
+description: Styles for apply.php and the result page of process_eoi.php.
+
+Acknowledgement
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Mubashir.
+*/
 .apply-body {
   padding: clamp(3rem, 6vw, 5rem) 0;
 }

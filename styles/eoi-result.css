@@ -1,7 +1,14 @@
-/* SOUQI - eoi-result.css
-   Small extra styles for the result page of process_eoi.php.
-   Uses the same colours and fonts as styles.css and apply.css. */
+/*
+filename: eoi-result.css
+author:  Mubashir Khan
+created: 06/12/2026
+last modified: 11/12/2026
+description: Small extra styles for the result page of process_eoi.php.
 
+Acknowledgement
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Mubashir.
+*/
 .result-card {
   max-width: 40rem;
   margin-inline: auto;

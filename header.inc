@@ -1,3 +1,17 @@
+<?php
+/*
+filename: header.inc
+authors: Manahil Baig (first version)
+         Mubashir Khan (final version and links)
+created: 06/12/2026
+last modified: 11/12/2026
+description: Shared header and navigation included on every page.
+
+Acknowledgement
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Mubashir.
+*/
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/style.css">
 
     <?php if (!empty($page_css)) { ?>
         <link rel="stylesheet" href="styles/<?php echo htmlspecialchars($page_css); ?>">

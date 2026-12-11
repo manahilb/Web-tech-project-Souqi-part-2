@@ -1,5 +1,15 @@
 <?php
 /*
+filename: apply.php
+authors: Hussien Nafee (Part 1 apply page and form)
+         Mubashir Khan (Part 2 PHP conversion and job reference pre-fill)
+created: 21/10/2026
+last modified: 11/12/2026
+description: Application form. Sends the form to process_eoi.php. Fills in the
+             job reference when you come from the Jobs page. Styles:
+             styles/apply.css
+*/
+/*
 Acknowledgement
 Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
 and testing of this file. The code was checked and tested by Mubashir.

@@ -1,3 +1,17 @@
+<?php
+/*
+filename: footer.inc
+authors: Manahil Baig (first version)
+         Mubashir Khan (final version, Manager Login link and company email)
+created: 06/12/2026
+last modified: 11/12/2026
+description: Shared footer included on every page.
+
+Acknowledgement
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Mubashir.
+*/
+?>
 <footer class="site-footer">
     <div class="pattern-band" aria-hidden="true"></div>
 

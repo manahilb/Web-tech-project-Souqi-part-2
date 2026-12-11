@@ -1,9 +1,12 @@
 <?php
-// process_eoi.php
-// Part 2 - Mubashir Khan
-// Gets the form from apply.php, checks it, saves it in the eoi table
-// and shows the EOI number.
-
+/*
+filename: process_eoi.php
+author:  Mubashir Khan
+created: 06/12/2026
+last modified: 11/12/2026
+description: Gets the form from apply.php, checks every field on the server,
+             saves the application in the eoi table and shows the EOI number.
+*/
 /*
 Acknowledgement
 Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
@@ -55,9 +58,8 @@ foreach ($fields as $field) {
 
 require_once "settings.php";
 
-// small function to clean a value from the form (like the one from the lectures).
-// htmlspecialchars() is not used here, it is used when the value is printed,
-// so names like O'Brien are not changed before they are checked and saved.
+// cleans a value from the form (trim and stripslashes, like in the lectures)
+// htmlspecialchars is used later when we print the value
 function clean($value) {
     if (!is_string($value)) {
         return "";
