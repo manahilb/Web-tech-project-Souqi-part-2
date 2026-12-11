@@ -1,12 +1,11 @@
 <?php
 /*
 filename: manage.php
-author: Minna Albadri
-created: 01/12/2026
+author:  Minna Albadri
+created: 06/12/2026
 last modified: 11/12/2026
-description: Manager page, only for logged-in managers. Lists, searches,
-             sorts, updates and deletes EOIs in the eoi table.
-             Styles: styles/styles.css and styles/manage.css
+description: Manager page. Lists, searches, sorts, updates and deletes EOIs.
+             Only works when logged in. Styles: styles/manage.css
 */
 session_start();
 
@@ -114,6 +113,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST" && !hash_equals($_SESSION['token'], pos
     $_POST = array();
     $message = "Your session has expired. Please try again.";
 }
+
+// if a database query goes wrong, show a message instead of a PHP error
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+try {
 
 // 1. list all EOIs
 if (isset($_POST['list_all'])) {
@@ -236,6 +239,11 @@ if (isset($_POST['delete_one'])) {
         // show what is left so the manager can see the change
         $result = $conn->query("SELECT * FROM eoi" . $order_by);
     }
+}
+
+} catch (mysqli_sql_exception $e) {
+    $message = "Sorry, there was a database problem. Please try again.";
+    $result = null;
 }
 
 // used by header.inc for the page title and the page stylesheet

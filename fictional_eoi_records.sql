@@ -1,3 +1,9 @@
+-- filename: fictional_eoi_records.sql
+-- author:  Minna Albadri
+-- created: 06/12/2026
+-- last modified: 11/12/2026
+-- description: Fake applications to test the manager page. Safe to import again.
+
 -- fictional_eoi_records.sql
 -- Fictional applications so the manager's filters and sorting have records to show.
 -- All names, addresses, emails and phone numbers are made up.
@@ -31,7 +37,5 @@ INSERT INTO eoi (ref, firstname, lastname, dob, gender, street, suburb, state, p
 ('TST99', 'Test', 'Temporary',  '2000-01-02', 'other', '2 Test St', 'Melbourne', 'VIC', '3000', 'test.two@demo.example', '0400000002', 'css',  'Delete me in the demo', 'New');
 
 -- Acknowledgement
--- I used Claude (Anthropic) as a tool to help me prepare these fictional records
--- in the same format as Mubashir's process_eoi.php. I checked and tested them
--- before using them.
--- Anthropic. (2026). Claude [Large language model]. https://claude.ai
+-- Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+-- and testing of this file. The data was checked by Minna.

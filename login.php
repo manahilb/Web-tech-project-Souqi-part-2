@@ -1,13 +1,11 @@
 <?php
 /*
 filename: login.php
-author: Minna Albadri
-created: 01/12/2026
+author:  Minna Albadri
+created: 06/12/2026
 last modified: 11/12/2026
 description: Manager login page. Checks the username and password against the
-             user table with password_verify, starts the manager's session,
-             and locks the login for 5 minutes after 3 wrong attempts.
-             Styles: styles/styles.css and styles/manage.css
+             user table, and locks the login for 5 minutes after 3 wrong attempts.
 */
 session_start();
 
@@ -56,10 +54,13 @@ if (!$locked && isset($_POST['username']) && isset($_POST['password']) && is_str
     } else {
         // prepared statement - query by username only, so the input can't change the SQL
         $stmt = $conn->prepare("SELECT * FROM user WHERE username = ?");
-        $stmt->bind_param("s", $input_username);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $manager = $result->fetch_assoc();
+        $manager = null;
+        if ($stmt) {
+            $stmt->bind_param("s", $input_username);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $manager = $result->fetch_assoc();
+        }
         $conn->close();
 
         // the saved password is hashed, so it is checked with password_verify

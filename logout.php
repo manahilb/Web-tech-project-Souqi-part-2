@@ -1,11 +1,10 @@
 <?php
 /*
 filename: logout.php
-author: Minna Albadri
-created: 01/12/2026
+author:  Minna Albadri
+created: 06/12/2026
 last modified: 11/12/2026
-description: Logs the manager out by ending the session, then goes back
-             to login.php
+description: Logs the manager out and goes back to the login page.
 */
 session_start();
 session_unset();   // remove all session variables
