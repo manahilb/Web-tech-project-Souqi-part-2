@@ -28,7 +28,7 @@ and testing of this file. The code was checked and tested by Mubashir.
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
 
-   <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/styles.css">
 
     <?php if (!empty($page_css)) { ?>
         <link rel="stylesheet" href="styles/<?php echo htmlspecialchars($page_css); ?>">
