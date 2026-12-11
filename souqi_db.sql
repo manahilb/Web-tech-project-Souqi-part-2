@@ -1,3 +1,10 @@
+-- filename: souqi_db.sql
+-- author:  Manahil Baig
+-- created: 06/12/2026
+-- last modified: 11/12/2026
+-- description: The database: about, eoi, jobs and user tables with their data.
+--              Import this into souqi_db.
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
@@ -44,11 +51,11 @@ CREATE TABLE `about` (
 --
 
 INSERT INTO `about` (`member_id`, `name`, `student_id`, `part1_contribution`, `part2_contribution`) VALUES
-(1, 'Manahil Baig', '106223913', 'Overall branding, website CSS and About page', 'MySQL database setup, PHP database connection, shared header and footer, SQL export, database coordination and dynamic About page.'),
+(1, 'Manahil Baig', '106223913', 'Overall branding, website CSS, About page and Jira setup', 'MySQL database setup, PHP database connection, shared header and footer, SQL export, database coordination, dynamic About page and group presentation.'),
 (2, 'Hussien Nafee', '106210290', 'Apply page and form', 'Dynamic Jobs page, database search, team filter and salary sorting, homepage conversion and styling, CSS background graphics, and website integration testing.'),
 (3, 'Mubashir Khan', '106194640', 'Home page and overall design', 'PHP application form, EOI processing, server-side validation, database insertion, job reference check and shared header and footer integration.'),
 (4, 'Minna Albadri', '106195562', 'Jobs page', 'Manager login, authentication, PHP sessions, management dashboard, database queries, CSRF protection and About page styling.'),
-(5, 'Abdulrahman Al Shammari', '106240653', 'Jira', 'No confirmed Part 2 contribution.');
+(5, 'Abdulrahman Al Shammari', '106240653', 'No confirmed Part 1 contribution.', 'No confirmed Part 2 contribution.');
 
 -- --------------------------------------------------------
 

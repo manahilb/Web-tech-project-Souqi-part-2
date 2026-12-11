@@ -1,5 +1,13 @@
 <?php
 /*
+filename: settings.php
+author:  Manahil Baig
+created: 06/12/2026
+last modified: 11/12/2026
+description: Database connection details. Every page that uses the database
+             includes this file.
+*/
+/*
 Acknowledgement
 Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
 and testing of this file. The code was checked and tested by Manahil.

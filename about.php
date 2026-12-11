@@ -1,12 +1,19 @@
 <?php
 /*
+filename: about.php
+authors: Manahil Baig (Part 1 About page and Part 2 PHP and database)
+         Minna Albadri (Part 2 About page styling)
+created: 21/10/2026
+last modified: 11/12/2026
+description: About page. Shows the team members and their contributions from
+             the about table. Styles: styles/about.css
+*/
+/*
 Acknowledgement
 Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
 and testing of this file. The code was checked and tested by Manahil.
 */
 
-// about.php - About page, shows the team from the about table
-// Part 2: Manahil Baig
 require_once "settings.php";
 
 $page_title = "About Us | Souqi";
