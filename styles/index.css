@@ -394,3 +394,9 @@ description: Styles for index.php only.
 .hero { box-shadow: 0 8px 28px rgba(176, 138, 60, 0.18); }
 .hero h1 { text-shadow: 0 2px 16px rgba(233, 217, 184, 0.22); }
 .hero-dock { box-shadow: 0 5px 22px rgba(176, 138, 60, 0.16); }
+
+/* Hidden hotspot labels (read by screen readers): light colour on the dark hero
+   so the contrast check passes */
+.hotspot .visually-hidden {
+  color: #FFFFFF;
+}
