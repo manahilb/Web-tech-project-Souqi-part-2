@@ -1,4 +1,14 @@
 <?php
+/*
+filename: login.php
+author: Minna Albadri
+created: 01/12/2026
+last modified: 11/12/2026
+description: Manager login page. Checks the username and password against the
+             user table with password_verify, starts the manager's session,
+             and locks the login for 5 minutes after 3 wrong attempts.
+             Styles: styles/styles.css and styles/manage.css
+*/
 session_start();
 
 // if the manager is already logged in, go straight to the manage page

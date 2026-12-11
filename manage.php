@@ -1,4 +1,13 @@
 <?php
+/*
+filename: manage.php
+author: Minna Albadri
+created: 01/12/2026
+last modified: 11/12/2026
+description: Manager page, only for logged-in managers. Lists, searches,
+             sorts, updates and deletes EOIs in the eoi table.
+             Styles: styles/styles.css and styles/manage.css
+*/
 session_start();
 
 // only logged-in managers can see this page
@@ -10,27 +19,50 @@ if (!isset($_SESSION['username'])) {
 // settings.php connects to the database and gives us $conn
 require_once("settings.php");
 
+// a random token for this session. Every form sends it back, so another
+// website cannot make the manager's browser change or delete EOIs (CSRF)
+if (!isset($_SESSION['token'])) {
+    $_SESSION['token'] = bin2hex(random_bytes(16));
+}
+
+// gets a text value from the form. Missing values or arrays become ""
+function post_text($name) {
+    if (isset($_POST[$name]) && is_string($_POST[$name])) {
+        return trim($_POST[$name]);
+    }
+    return "";
+}
+
 // prints the results of a query as a table, used by every manager option
 function show_eois($result) {
     if ($result->num_rows == 0) {
         echo "<p>No applications found.</p>";
         return;
     }
-    echo "<table>";
+    echo "<div class=\"table-scroll\"><table>";
     echo "<tr><th>EOI number</th><th>Job reference</th><th>First name</th>
-          <th>Last name</th><th>Email</th><th>Phone</th><th>Status</th></tr>";
+          <th>Last name</th><th>Date of birth</th><th>Gender</th><th>Address</th>
+          <th>Email</th><th>Phone</th><th>Skills</th><th>Other skills</th><th>Status</th></tr>";
     while ($row = $result->fetch_assoc()) {
+        // the address is made from 4 columns
+        $address = $row['street'] . ", " . $row['suburb'] . " " . $row['state'] . " " . $row['postcode'];
+
         echo "<tr>";
         echo "<td>" . htmlspecialchars($row['EOInumber']) . "</td>";
         echo "<td>" . htmlspecialchars($row['ref']) . "</td>";
         echo "<td>" . htmlspecialchars($row['firstname']) . "</td>";
         echo "<td>" . htmlspecialchars($row['lastname']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['dob']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['gender']) . "</td>";
+        echo "<td>" . htmlspecialchars($address) . "</td>";
         echo "<td>" . htmlspecialchars($row['email']) . "</td>";
         echo "<td>" . htmlspecialchars($row['phone']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['skills']) . "</td>";
+        echo "<td>" . htmlspecialchars((string)$row['otherskills']) . "</td>";
         echo "<td>" . htmlspecialchars($row['status']) . "</td>";
         echo "</tr>";
     }
-    echo "</table>";
+    echo "</table></div>";
 }
 
 // checks a job reference is exactly 5 letters or numbers, e.g. SQF01
@@ -55,8 +87,8 @@ $sort_options = array(
 
 // use the chosen sort column if it is in the list, otherwise sort by EOI number
 $sort_field = "EOInumber";
-if (isset($_POST['sort']) && array_key_exists($_POST['sort'], $sort_options)) {
-    $sort_field = $_POST['sort'];
+if (array_key_exists(post_text('sort'), $sort_options)) {
+    $sort_field = post_text('sort');
 }
 $order_by = " ORDER BY " . $sort_field;
 
@@ -77,6 +109,12 @@ function show_sort_dropdown($sort_options, $sort_field, $id) {
 $result = null;
 $message = "";
 
+// if the form was sent without the right token, ignore it
+if ($_SERVER['REQUEST_METHOD'] == "POST" && !hash_equals($_SESSION['token'], post_text('token'))) {
+    $_POST = array();
+    $message = "Your session has expired. Please try again.";
+}
+
 // 1. list all EOIs
 if (isset($_POST['list_all'])) {
     $result = $conn->query("SELECT * FROM eoi" . $order_by);
@@ -84,7 +122,7 @@ if (isset($_POST['list_all'])) {
 
 // 2. list EOIs for one job reference
 if (isset($_POST['list_by_ref'])) {
-    $input_ref = strtoupper(trim($_POST['job_ref']));
+    $input_ref = strtoupper(post_text('job_ref'));
 
     if (!valid_ref($input_ref)) {
         $message = "Please enter a job reference of 5 letters or numbers, e.g. SQF01.";
@@ -99,8 +137,8 @@ if (isset($_POST['list_by_ref'])) {
 
 // 3. list EOIs by first name, last name, or both
 if (isset($_POST['list_by_name'])) {
-    $input_first = trim($_POST['first_name']);
-    $input_last = trim($_POST['last_name']);
+    $input_first = post_text('first_name');
+    $input_last = post_text('last_name');
 
     if ($input_first == "" && $input_last == "") {
         $message = "Please enter a first name, a last name, or both.";
@@ -125,7 +163,7 @@ if (isset($_POST['list_by_name'])) {
 
 // 4. delete all EOIs for one job reference
 if (isset($_POST['delete_by_ref'])) {
-    $input_ref = strtoupper(trim($_POST['delete_ref']));
+    $input_ref = strtoupper(post_text('delete_ref'));
 
     if (!valid_ref($input_ref)) {
         $message = "Please enter a job reference of 5 letters or numbers, e.g. SQF01.";
@@ -145,15 +183,15 @@ if (isset($_POST['delete_by_ref'])) {
 
 // 5. change the status of one EOI
 if (isset($_POST['change_status'])) {
-    $input_eoi = trim($_POST['eoi_number']);
+    $input_eoi = post_text('eoi_number');
     $allowed_status = array("New", "Current", "Final");
 
     if (!ctype_digit($input_eoi)) {
         $message = "Please enter a valid EOI number.";
-    } elseif (!isset($_POST['new_status']) || !in_array($_POST['new_status'], $allowed_status)) {
+    } elseif (!in_array(post_text('new_status'), $allowed_status)) {
         $message = "Please choose New, Current or Final.";
     } else {
-        $input_status = $_POST['new_status'];
+        $input_status = post_text('new_status');
 
         $stmt = $conn->prepare("UPDATE eoi SET status = ? WHERE EOInumber = ?");
         $stmt->bind_param("si", $input_status, $input_eoi);
@@ -174,6 +212,32 @@ if (isset($_POST['change_status'])) {
     }
 }
 
+// 6. delete one EOI by its EOI number
+if (isset($_POST['delete_one'])) {
+    $input_eoi = post_text('delete_eoi');
+
+    if (!ctype_digit($input_eoi)) {
+        $message = "Please enter a valid EOI number.";
+    } elseif (!isset($_POST['confirm_delete_one'])) {
+        // deleting can't be undone, so the manager has to tick the box first
+        $message = "Please tick the box to confirm you want to delete this application.";
+    } else {
+        $stmt = $conn->prepare("DELETE FROM eoi WHERE EOInumber = ?");
+        $stmt->bind_param("i", $input_eoi);
+        $stmt->execute();
+
+        // affected_rows is 0 if there was no application with that number
+        if ($stmt->affected_rows == 0) {
+            $message = "There is no application with EOI number " . $input_eoi . ".";
+        } else {
+            $message = "Application " . $input_eoi . " deleted.";
+        }
+
+        // show what is left so the manager can see the change
+        $result = $conn->query("SELECT * FROM eoi" . $order_by);
+    }
+}
+
 // used by header.inc for the page title and the page stylesheet
 $page_title = "Manage Applications | Souqi";
 $page_css = "manage.css";
@@ -187,6 +251,7 @@ include 'header.inc';
   <section>
     <h2>List all applications</h2>
     <form method="post" action="manage.php">
+      <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
       <p>
         <?php show_sort_dropdown($sort_options, $sort_field, "sort_all"); ?>
         <input type="submit" name="list_all" value="List all EOIs">
@@ -197,6 +262,7 @@ include 'header.inc';
   <section>
     <h2>List applications by job reference</h2>
     <form method="post" action="manage.php">
+      <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
       <p>
         <label for="job_ref">Job reference</label>
         <input type="text" id="job_ref" name="job_ref">
@@ -209,6 +275,7 @@ include 'header.inc';
   <section>
     <h2>List applications by applicant name</h2>
     <form method="post" action="manage.php">
+      <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
       <p>
         <label for="first_name">First name</label>
         <input type="text" id="first_name" name="first_name">
@@ -225,6 +292,7 @@ include 'header.inc';
   <section>
     <h2>Change an application's status</h2>
     <form method="post" action="manage.php">
+      <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
       <p>
         <label for="eoi_number">EOI number</label>
         <input type="text" id="eoi_number" name="eoi_number">
@@ -242,6 +310,7 @@ include 'header.inc';
   <section>
     <h2>Delete applications by job reference</h2>
     <form method="post" action="manage.php">
+      <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
       <p>
         <label for="delete_ref">Job reference</label>
         <input type="text" id="delete_ref" name="delete_ref">
@@ -251,6 +320,22 @@ include 'header.inc';
         <label for="confirm_delete">I understand this deletes every application for this job</label>
       </p>
       <p><input type="submit" name="delete_by_ref" value="Delete EOIs"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Delete one application</h2>
+    <form method="post" action="manage.php">
+      <input type="hidden" name="token" value="<?php echo $_SESSION['token']; ?>">
+      <p>
+        <label for="delete_eoi">EOI number</label>
+        <input type="text" id="delete_eoi" name="delete_eoi">
+      </p>
+      <p>
+        <input type="checkbox" id="confirm_delete_one" name="confirm_delete_one">
+        <label for="confirm_delete_one">I understand this deletes this application</label>
+      </p>
+      <p><input type="submit" name="delete_one" value="Delete application"></p>
     </form>
   </section>
 
@@ -275,11 +360,7 @@ include 'footer.inc';
 <?php
 /*
 Acknowledgement
-I used Claude (Anthropic) as a tool to help me with the parts of this file
-I found hard to do or understand. It suggested code and explained how it works,
-and the code was adapted to match what we were taught in lectures (mysqli prepared
-statements, password_verify, PHP sessions). I reviewed and tested every part
-and can explain what each line does.
-Anthropic. (2026). Claude [Large language model]. https://claude.ai
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Minna.
 */
 ?>

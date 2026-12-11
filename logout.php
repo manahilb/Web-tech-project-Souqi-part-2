@@ -1,15 +1,21 @@
 <?php
+/*
+filename: logout.php
+author: Minna Albadri
+created: 01/12/2026
+last modified: 11/12/2026
+description: Logs the manager out by ending the session, then goes back
+             to login.php
+*/
 session_start();
 session_unset();   // remove all session variables
 session_destroy(); // destroy the session
 
 header("Location: login.php");
 exit();
-?>
 /*
 Acknowledgement
-I used Claude (Anthropic) as a tool to help me with the parts of this file
-I found hard to do or understand. It suggested code and explained how it works. 
-I reviewed and tested every part and can explain what each line does.
-Anthropic. (2026). Claude [Large language model]. https://claude.ai
-*/ 
+Claude (Anthropic) and ChatGPT (OpenAI) were used for coding help, debugging
+and testing of this file. The code was checked and tested by Minna.
+*/
+?>
